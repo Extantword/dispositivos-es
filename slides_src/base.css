@@ -1,0 +1,240 @@
+/* las fuentes Latin Modern van incrustadas al final del archivo */
+
+:root{
+  --bg:#ffffff;
+  --ink:#1b1b1b;
+  --grey:#7a7a7a;
+  --grey-d:#b4b4b4;
+  --line:#e4e4e4;
+  --blue:#2f6fd0; --blue-l:#e6eefb;
+  --magenta:#e01fbf; --magenta-l:#fbe5f7;
+  --gold:#c27a12;
+  --orange:#e2701b;
+  --red:#d33f33;
+  --green:#3d9a3a;
+  --fg:var(--ink);
+  --sans:'Roboto','Helvetica Neue',Arial,sans-serif;
+  --serif:'LM Roman','Latin Modern Roman','Computer Modern',Georgia,serif;
+  --mono:'LM Mono','Latin Modern Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--serif);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- escenario ---------- */
+#viewport{
+  position:fixed; left:0; right:0; top:0; bottom:58px;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+#stage{
+  width:1600px; height:900px; position:relative; z-index:1;
+  transform-origin:center center;
+  flex:none;
+}
+.slide{
+  position:absolute; inset:0;
+  padding:76px 180px;
+  display:flex; flex-direction:column;
+  opacity:0; visibility:hidden;
+  transition:opacity .34s ease, visibility .34s;
+}
+.slide.active{opacity:1; visibility:visible}
+.slide.center{align-items:center; justify-content:center; text-align:center}
+.slide.mid{justify-content:center}
+.slide.libre{padding:0}
+/* entra sin fundido: lo que sigue de la lámina anterior (la foto) no parpadea */
+.slide.sin-fundido.active{transition:none}
+
+/* ---------- tipografía ---------- */
+h1,h2,h3,p{margin:0}
+.t-hero{font-size:112px; line-height:1.06; letter-spacing:-.012em}
+.t-section{font-size:82px; line-height:1.1; letter-spacing:-.01em}
+.t-title{font-size:60px; line-height:1.12; letter-spacing:-.008em; margin-bottom:22px}
+.t-lead{font-size:42px; line-height:1.42}
+.t-tiny{font-size:19px; line-height:1.6; color:var(--grey)}
+.dim{color:var(--grey)}
+.c-gold{color:var(--gold); --fg:var(--gold)}
+.c-red{color:var(--red); --fg:var(--red)}
+.c-blue{color:var(--blue); --fg:var(--blue)}
+.c-magenta{color:var(--magenta); --fg:var(--magenta)}
+.c-orange{color:var(--orange); --fg:var(--orange)}
+
+.slidetag{
+  position:absolute; left:180px; top:42px;
+  font-size:18px; letter-spacing:.16em; text-transform:uppercase; color:var(--grey-d);
+}
+
+/* ---------- unidades de animación ---------- */
+.el{--st:38ms}
+.w{display:inline-block; white-space:pre}
+.u{display:inline-block; position:relative; opacity:0; will-change:opacity,top,filter}
+.m-fade .u{display:inline}
+
+.el:not(.on):not(.leaving){opacity:0}
+.el.on{opacity:1}
+
+.el:not(.on) .u{opacity:0}
+.el.on.m-fade .u{animation:uFade .58s cubic-bezier(.22,.68,.3,1) both; animation-delay:calc(var(--i)*var(--st))}
+@keyframes uFade{
+  from{opacity:0; top:.34em; filter:blur(5px)}
+  to  {opacity:1; top:0; filter:blur(0)}
+}
+
+.m-write .u{color:transparent; -webkit-text-stroke:.02em var(--fg); text-stroke:.02em var(--fg)}
+.el.on.m-write .u{animation:uWrite .8s cubic-bezier(.3,.72,.28,1) both; animation-delay:calc(var(--i)*var(--st))}
+@keyframes uWrite{
+  0%  {opacity:0; color:transparent; -webkit-text-stroke-color:var(--fg); top:.09em; transform:scale(.9); filter:blur(4px)}
+  42% {opacity:1; color:transparent; -webkit-text-stroke-color:var(--fg); top:0; transform:none; filter:blur(0)}
+  100%{opacity:1; color:var(--fg); -webkit-text-stroke-color:transparent; top:0; transform:none; filter:blur(0)}
+}
+
+.el.leaving .u{animation:uOut .3s ease-in both; animation-delay:calc(var(--i)*6ms)}
+.el.leaving.m-write .u{animation-name:uOutW}
+@keyframes uOut{
+  from{opacity:1; top:0; filter:blur(0)}
+  to  {opacity:0; top:-.16em; filter:blur(5px)}
+}
+@keyframes uOutW{
+  from{opacity:1; color:var(--fg); -webkit-text-stroke-color:transparent; top:0; filter:blur(0)}
+  to  {opacity:0; color:var(--fg); -webkit-text-stroke-color:transparent; top:-.16em; filter:blur(5px)}
+}
+
+.el.on.instant .u{animation:none!important; opacity:1; top:0; transform:none; filter:none}
+.el.on.instant.m-write .u{color:var(--fg); -webkit-text-stroke-color:transparent}
+
+/* lo que no es texto: m-pop aparece con un fundido; .trazo (un path con pathLength="1") se dibuja */
+.el.m-pop{transition:opacity .6s ease, transform .6s cubic-bezier(.22,.68,.3,1), filter .6s ease}
+.el.m-pop:not(.on){transform:scale(.97); filter:blur(6px)}
+.el.m-pop.leaving{opacity:0; transition-duration:.3s}
+.el .trazo{stroke-dasharray:1 1; stroke-dashoffset:1; transition:stroke-dashoffset .9s cubic-bezier(.4,.1,.25,1)}
+.el.on .trazo{stroke-dashoffset:0}
+.el.instant, .el.instant .trazo{transition:none!important}
+.st{display:none}
+
+/* ---------- portada ---------- */
+.c-ambar{color:#e8a800; --fg:#e8a800}
+.qr{display:block; width:520px; height:520px}
+.logo{font-family:Impact,'Anton','Haettenschweiler','Arial Narrow Bold',sans-serif; font-size:150px; line-height:1; letter-spacing:.01em}
+
+/* ---------- piezas comunes ---------- */
+.foto{position:absolute; width:180px; height:150px; object-fit:cover; border:5px solid #fff;
+  box-shadow:0 3px 14px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.06)}
+/* --d: un retraso propio al aparecer (para que varias piezas del mismo paso entren una tras otra) */
+.el.m-pop.on{transition-delay:var(--d, 0s)}
+.flecha{position:absolute; overflow:visible}
+.flecha .trazo{fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round; stroke-linejoin:round}
+.lista-p{display:grid; gap:40px; margin-top:30px; max-width:1240px}
+.lista-p p{font-size:40px; line-height:1.35; padding-left:1.1em; text-indent:-1.1em}
+.lista-p .dim-n{color:var(--grey); font-size:.8em}
+
+/* ---------- código ---------- */
+.codigo{font-family:var(--mono); font-size:30px; line-height:1.45; margin:10px 0 0; padding:28px 36px;
+  background:#f6f7f9; border-left:4px solid var(--blue); white-space:pre; tab-size:4}
+.codigo .k{color:var(--blue); font-weight:bold} .codigo .f{color:var(--green)} .codigo .s{color:var(--red)}
+.codigo .n{color:var(--gold)} .codigo .o{color:var(--magenta)}
+.salida{font-family:var(--mono); font-size:28px; margin-top:26px; padding:14px 36px; border-top:1px solid var(--line); color:var(--ink)}
+.salida b{color:var(--magenta); font-weight:normal}
+
+/* ---------- collages ---------- */
+.collage{position:absolute; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.14)}
+.collage img{width:100%; height:100%; object-fit:cover; display:block}
+
+/* ---------- el visualizador 3D (una página aparte, en un iframe) ---------- */
+.visor{position:absolute; inset:0}
+.visor iframe{width:100%; height:100%; border:0; display:block; background:#fff}
+
+/* ---------- pantalla de carga ---------- */
+#carga{position:fixed; inset:0; z-index:50; background:var(--bg); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:26px; cursor:pointer; transition:opacity .6s ease}
+#carga.lista{opacity:0; pointer-events:none}
+#carga[hidden]{display:none}
+#carga .logo{font-size:96px}
+#carga-barra{width:min(520px, 70vw); height:4px; background:#e6e6e6; border-radius:3px; overflow:hidden}
+#carga-barra i{display:block; height:100%; width:0; background:var(--blue); border-radius:3px; transition:width .25s ease}
+#carga-texto{font-size:20px; color:var(--grey)}
+
+canvas.escena{position:absolute; inset:0; width:1600px; height:900px; display:block}
+
+/* ---------- controles ---------- */
+#bar{
+  position:fixed; left:0; right:0; bottom:0; height:58px;
+  display:flex; align-items:center; gap:18px;
+  padding:0 24px;
+  background:linear-gradient(to top, rgba(255,255,255,.97), rgba(255,255,255,.8));
+  border-top:1px solid var(--line);
+  font-family:var(--serif);
+  z-index:10;
+}
+.remuestrear{position:absolute; right:110px; top:118px; font:30px 'LM Roman', 'Latin Modern Roman', 'Computer Modern', Georgia, serif; color:#d33f33;
+  background:#fff; border:2px solid #d33f33; border-radius:12px; padding:10px 22px; cursor:pointer}
+.remuestrear[hidden]{display:none}
+/* botones de los experimentos */
+.botones-exp{position:absolute; top:18px; right:60px; display:flex; gap:10px; align-items:center; font:30px 'LM Roman', 'Latin Modern Roman', Georgia, serif; color:var(--ink)}
+.botones-exp span{font-style:italic; margin-right:4px}
+.botones-exp button{font:inherit; font-size:26px; color:var(--ink); background:#fff; border:2px solid #cfcfcf; border-radius:10px; padding:4px 16px; cursor:pointer}
+.botones-exp button:hover{border-color:#999}
+.botones-exp button.activo{border-color:#2f6fd0; color:#2f6fd0; background:#eef3fc}
+.remuestrear:hover{background:#fbeceb}
+.remuestrear:active{background:#f6d6d3}
+.btn{
+  appearance:none; background:transparent; border:1px solid #d4d4d4; color:var(--ink);
+  width:36px; height:36px; border-radius:50%; cursor:pointer;
+  font-size:17px; line-height:1; display:flex; align-items:center; justify-content:center;
+  transition:border-color .18s, background .18s, color .18s; flex:none;
+  font-family:var(--serif);
+}
+.btn:hover{border-color:var(--blue); color:var(--blue)}
+.btn:active{background:var(--blue-l)}
+
+#track{position:relative; flex:1 1 auto; height:36px; display:flex; align-items:center}
+#ticks{position:absolute; left:0; right:0; top:50%; height:14px; transform:translateY(-50%); pointer-events:none}
+#ticks i{position:absolute; top:0; width:1px; height:14px; background:#cfcfcf}
+#slider{
+  -webkit-appearance:none; appearance:none; width:100%; background:transparent; margin:0; cursor:pointer; position:relative; z-index:2;
+}
+#slider::-webkit-slider-runnable-track{height:4px; background:#e6e6e6; border-radius:3px}
+#slider::-moz-range-track{height:4px; background:#e6e6e6; border-radius:3px}
+#slider::-moz-range-progress{height:4px; background:var(--blue); border-radius:3px}
+#slider::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:16px; height:16px; border-radius:50%; background:var(--blue); margin-top:-6px;
+  box-shadow:0 0 0 0 rgba(47,111,208,.28); transition:box-shadow .18s;
+}
+#slider:hover::-webkit-slider-thumb,#slider:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(47,111,208,.16)}
+#slider::-moz-range-thumb{width:16px; height:16px; border:none; border-radius:50%; background:var(--blue)}
+#fill{position:absolute; left:0; top:50%; height:4px; background:var(--blue); border-radius:3px; transform:translateY(-50%); pointer-events:none; z-index:1}
+
+#meta{display:flex; align-items:baseline; gap:18px; flex:none; min-width:280px; justify-content:flex-end}
+#count{font-family:var(--mono); font-size:16px; color:var(--grey)}
+#label{font-size:17px; color:var(--grey); max-width:0; white-space:nowrap; overflow:hidden}
+@media (min-width:900px){#label{max-width:320px; text-overflow:ellipsis}}
+
+/* ---------- en el celular: flechas a los lados y una barra más compacta ---------- */
+.lado{display:none; position:fixed; top:50%; transform:translateY(-50%); z-index:9; width:44px; height:44px; border-radius:50%;
+  border:1px solid #d4d4d4; background:rgba(255,255,255,.85); color:var(--ink); font-size:20px; line-height:1;
+  align-items:center; justify-content:center; font-family:var(--serif); padding:0; -webkit-tap-highlight-color:transparent}
+.lado:active{background:var(--blue-l)}
+#lado-izq{left:8px} #lado-der{right:8px}
+@media (pointer:coarse), (max-width:820px){
+  .lado{display:flex}
+  #bar{gap:10px; padding:0 10px}
+  #meta{min-width:0}
+  #label{display:none}
+  #full{display:none}
+}
+body.fs #viewport{bottom:0}
+body.fs #bar{transform:translateY(100%); transition:transform .28s ease}
+body.fs.bar-show #bar{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .el.on .u,.el.leaving .u{animation-duration:.3s!important; animation-delay:0s!important}
+  .slide{transition-duration:.2s!important}
+}
+

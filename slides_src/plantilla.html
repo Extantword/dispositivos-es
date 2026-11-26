@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispositivos de E/S</title>
+<style>
+{{CSS:base}}
+.titulo{position:absolute; left:120px; right:120px; top:66px; text-align:center; font-size:54px; line-height:1.18; pointer-events:none}
+.pie{position:absolute; left:0; right:0; text-align:center; font-size:38px; pointer-events:none}
+</style>
+</head>
+<body tabindex="-1">
+
+<div id="viewport">
+<div id="stage">
+
+<!-- ════════════════════════ LÁMINAS ════════════════════════ -->
+
+<section class="slide center" data-label="Portada">
+  <h1 class="t-hero el m-write" data-b="0" style="font-size:118px; white-space:nowrap">Dispositivos de E/S</h1>
+  <p class="t-lead el m-fade" data-b="0" style="margin-top:34px"><span class="c-blue">bloque</span> <span class="dim">·</span> <span class="c-magenta">carácter</span></p>
+</section>
+
+<!-- «Los dispositivos de E/S se pueden dividir básicamente en dos categorías: dispositivos de bloque y dispositivos de carácter.»
+     0 E/S se abre en dos ramas · 1 bloque (una rejilla) · 2 carácter (un flujo) -->
+<section class="slide libre" data-label="Dos categorías">
+  <p class="titulo el m-fade" data-b="0">Dos categorías</p>
+  <canvas class="escena" id="esc-dos" width="3200" height="1800" aria-label="Los dispositivos de E/S se dividen en dos: de bloque, una rejilla de bloques, y de carácter, un flujo de caracteres"></canvas>
+  <span class="st el" data-b="1"></span><span class="st el" data-b="2"></span>
+</section>
+
+<!-- «Un dispositivo de bloque almacena información en bloques de tamaño específico, cada uno con su propia dirección.»
+     0 los bloques caen; una medida recorre todos (todos miden lo mismo) · 1 cada uno recibe su número -->
+<section class="slide libre" data-label="Bloques con dirección">
+  <p class="titulo el m-fade" data-b="0">Bloques de <span class="c-blue">tamaño fijo</span>, cada uno con su <span class="c-blue">dirección</span></p>
+  <canvas class="escena" id="esc-bloques" width="3200" height="1800" aria-label="Dieciséis bloques iguales de 512 bytes; cada uno recibe una dirección del 0 al 15"></canvas>
+  <span class="st el" data-b="1"></span>
+</section>
+
+<!-- «La propiedad esencial de un dispositivo de bloque es que hace posible leer o escribir en cada bloque de manera independiente de los demás.»
+     el cabezal salta de un bloque a otro sin pasar por los de en medio: lee (azul) o escribe (naranja) -->
+<section class="slide libre" data-label="Acceso independiente">
+  <p class="titulo el m-fade" data-b="0">Leer o escribir <span class="c-blue">cualquier bloque</span>, sin tocar los demás</p>
+  <canvas class="escena" id="esc-acceso" width="3200" height="1800" aria-label="Una rejilla de 32 bloques numerados; un cabezal salta directo de un bloque a otro y lee o escribe solo ese"></canvas>
+</section>
+
+<!-- «Los discos duros, CD-ROMs y memorias USBs son dispositivos de bloque.» -->
+<section class="slide libre" data-label="Ejemplos: bloque">
+  <p class="titulo el m-fade" data-b="0">Son dispositivos de <span class="c-blue">bloque</span></p>
+  <canvas class="escena" id="esc-ejbloque" width="3200" height="1800" aria-label="Un disco duro, un CD-ROM y una memoria USB; en cada uno se ilumina el sector o la celda que se está leyendo"></canvas>
+</section>
+
+<!-- «El otro tipo de dispositivo de E/S es el dispositivo de carácter.»
+     los bloques se deshacen y sus caracteres forman un solo flujo -->
+<section class="slide libre" data-label="El otro tipo">
+  <p class="titulo el m-fade" data-b="0">El otro tipo: el dispositivo de <span class="c-magenta">carácter</span></p>
+  <canvas class="escena" id="esc-morph" width="3200" height="1800" aria-label="Los bloques se deshacen: sus caracteres salen volando y forman un flujo continuo que corre"></canvas>
+</section>
+
+<!-- «Un dispositivo de carácter envía o acepta un flujo de caracteres, sin importar la estructura del bloque.»
+     0 el dispositivo envía · 1 también acepta -->
+<section class="slide libre" data-label="Un flujo de caracteres">
+  <p class="titulo el m-fade" data-b="0">Envía o acepta un <span class="c-magenta">flujo de caracteres</span></p>
+  <canvas class="escena" id="esc-flujo" width="3200" height="1800" aria-label="Entre el dispositivo y el proceso corren caracteres sueltos, uno tras otro, en los dos sentidos"></canvas>
+  <span class="st el" data-b="1"></span>
+</section>
+
+<!-- «No es direccionable y no tiene ninguna operación de búsqueda.»
+     0 el flujo pasa por «ahora»; lo que pasó se pierde · 1 ir a una dirección: no se puede · 2 saltar adelante: tampoco -->
+<section class="slide libre" data-label="Sin dirección ni búsqueda">
+  <p class="titulo el m-fade" data-b="0">Sin direcciones, sin búsqueda</p>
+  <canvas class="escena" id="esc-sinbusqueda" width="3200" height="1800" aria-label="El flujo pasa por una ventana marcada ahora; lo que ya pasó desaparece. Intentar ir a una dirección o saltar adelante termina en una equis roja"></canvas>
+  <span class="st el" data-b="1"></span><span class="st el" data-b="2"></span>
+</section>
+
+<!-- «Las impresoras, las interfaces de red, los ratones (para señalar), y la mayoría de los demás dispositivos que no son parecidos al disco
+     se pueden considerar como dispositivos de carácter.»  0 los tres ejemplos · 1 casi todo lo que no es un disco -->
+<section class="slide libre" data-label="Ejemplos: carácter">
+  <p class="titulo el m-fade" data-b="0">Son dispositivos de <span class="c-magenta">carácter</span></p>
+  <canvas class="escena" id="esc-ejcaracter" width="3200" height="1800" aria-label="Una impresora que imprime carácter por carácter, una interfaz de red con bits que van y vienen y un ratón cuyos movimientos salen como un flujo de flechas"></canvas>
+  <p class="pie el m-fade dim" data-b="1" style="top:770px">…y casi todo lo que no se parece a un disco</p>
+</section>
+
+<!-- ════════════════════════ INTERRUPCIONES ════════════════════════ -->
+
+<section class="slide center" data-label="Interrupciones">
+  <h1 class="t-hero el m-write" data-b="0" style="font-size:150px">Interrupciones</h1>
+</section>
+
+<!-- «A nivel de hardware, las interrupciones funcionan de la siguiente manera.»  se arma la tarjeta: bus, dispositivos, controlador, CPU -->
+<section class="slide libre" data-label="En el hardware">
+  <p class="titulo el m-fade" data-b="0">Las interrupciones, a nivel de <span class="c-orange">hardware</span></p>
+  <canvas class="escena" id="esc-int-hw" width="3200" height="1800" aria-label="La tarjeta principal: tres dispositivos conectados a las líneas IRQ del bus, que llegan al controlador de interrupciones, y este a la CPU"></canvas>
+</section>
+
+<!-- «Cuando un dispositivo de E/S ha terminado el trabajo que se le asignó, produce una interrupción (suponiendo que el SO haya habilitado las interrupciones).»
+     0 el disco trabaja y termina · 1 cada vez que termina sale una interrupción, si el interruptor del SO está cerrado (clic para abrirlo) -->
+<section class="slide libre" data-label="Termina y produce una interrupción">
+  <p class="titulo el m-fade" data-b="0">Al terminar su trabajo, produce una <span class="c-orange">interrupción</span></p>
+  <canvas class="escena" id="esc-int-fin" width="3200" height="1800" aria-label="Un disco llena su barra de trabajo y, al terminar, envía una interrupción por un cable que pasa por un interruptor del SO; si las interrupciones están deshabilitadas, la señal no pasa"></canvas>
+  <button id="int-interruptor" type="button" aria-pressed="true" title="Habilitar o deshabilitar las interrupciones" style="position:absolute; left:840px; top:340px; width:140px; height:220px; background:transparent; border:0; cursor:pointer"></button>
+  <span class="st el" data-b="1"></span>
+</section>
+
+<!-- «Para ello, impone una señal en una línea de bus que se le haya asignado.»  0 su línea (IRQ 2) · 1 la señal la recorre -->
+<section class="slide libre" data-label="Una señal en su línea">
+  <p class="titulo el m-fade" data-b="0">Impone una <span class="c-orange">señal</span> en la línea del bus que tiene asignada</p>
+  <canvas class="escena" id="esc-int-linea" width="3200" height="1800" aria-label="La línea IRQ 2 del disco se resalta; luego una señal naranja la recorre hasta el controlador"></canvas>
+  <span class="st el" data-b="1"></span>
+</section>
+
+<!-- «Esta señal es detectada por el chip controlador de interrupciones en la tarjeta principal, que después decide lo que debe hacer.»
+     0 el controlador detecta la señal · 1 decide y avisa a la CPU -->
+<section class="slide libre" data-label="El controlador decide">
+  <p class="titulo el m-fade" data-b="0">El <span class="c-orange">controlador de interrupciones</span> la detecta y decide</p>
+  <canvas class="escena" id="esc-int-ctrl" width="3200" height="1800" aria-label="La señal llega al controlador de interrupciones, que la detecta, piensa y avisa a la CPU con una flecha naranja"></canvas>
+  <span class="st el" data-b="1"></span>
+</section>
+
+<!-- ════════════════════════ MÓDULO DE E/S ════════════════════════ -->
+
+<section class="slide center" data-label="Módulo de E/S">
+  <h1 class="t-hero el m-write" data-b="0" style="font-size:150px">Módulo de E/S</h1>
+</section>
+
+<!-- «Una interfaz interna normalizada con el resto de la computadora mediante el bus de sistema que nos da acceso al banco de registros del módulo de E/S.»
+     0 se arma el módulo y se resalta la interfaz interna · 1 por el bus llegan lecturas y escrituras a los registros -->
+<section class="slide libre" data-label="Interfaz interna">
+  <p class="titulo el m-fade" data-b="0">Una <span class="c-blue">interfaz interna</span>: del bus a sus registros</p>
+  <canvas class="escena" id="esc-mod-interna" width="3200" height="1800" aria-label="El módulo de E/S entre el bus de sistema y un periférico; la interfaz interna con sus registros de datos, estado y control recibe paquetes desde la CPU por el bus"></canvas>
+  <span class="st el" data-b="1"></span>
+</section>
+
+<!-- «Una interfaz externa específica para el periférico que controla.»  el periférico cambia y con él el puerto -->
+<section class="slide libre" data-label="Interfaz externa">
+  <p class="titulo el m-fade" data-b="0">Una <span style="color:var(--green)">interfaz externa</span>, específica para su periférico</p>
+  <canvas class="escena" id="esc-mod-externa" width="3200" height="1800" aria-label="La interfaz externa se resalta; el periférico cambia entre impresora, teclado y disco, y con él cambia el puerto"></canvas>
+</section>
+
+<!-- «Habitualmente la conexión con el periférico se realiza mediante un sistema de interconexión normalizada de E/S.»  el cable se enchufa; USB, SATA, PCIe… -->
+<section class="slide libre" data-label="Interconexión normalizada">
+  <p class="titulo el m-fade" data-b="0">La conexión: una <span style="color:var(--green)">interconexión normalizada</span> de E/S</p>
+  <canvas class="escena" id="esc-mod-norma" width="3200" height="1800" aria-label="El cable del periférico se enchufa en el puerto del módulo; sobre el cable pasan nombres de normas: USB, SATA, PCIe, SCSI"></canvas>
+</section>
+
+<!-- «La lógica necesaria para gestionar el módulo de E/S.»  el engrane gira y da órdenes a ambos lados -->
+<section class="slide libre" data-label="La lógica">
+  <p class="titulo el m-fade" data-b="0">La <span class="c-orange">lógica</span> que gestiona el módulo</p>
+  <canvas class="escena" id="esc-mod-logica" width="3200" height="1800" aria-label="La lógica del módulo, un engrane que gira, envía órdenes a los registros y al puerto"></canvas>
+</section>
+
+<!-- «Esta es responsable del paso de información entre la interfaz interna y externa.»  0 de los registros al periférico · 1 también de vuelta -->
+<section class="slide libre" data-label="El paso de información">
+  <p class="titulo el m-fade" data-b="0">La lógica pasa la información entre las dos interfaces</p>
+  <canvas class="escena" id="esc-mod-paso" width="3200" height="1800" aria-label="Paquetes salen del registro de datos, pasan por la lógica y el puerto y llegan al periférico; luego también en sentido contrario"></canvas>
+  <span class="st el" data-b="1"></span>
+</section>
+
+<!-- «En una computadora se distinguen dos tipos básicos de sistemas de interconexión: los internos (…) bus del sistema, y los externos (…) buses de E/S.»
+     0 la computadora y sus periféricos · 1 el bus del sistema, adentro · 2 los buses de E/S, afuera -->
+<section class="slide libre" data-label="Dos sistemas de interconexión">
+  <p class="titulo el m-fade" data-b="0">Dos tipos de interconexión: <span class="c-blue">interna</span> y <span style="color:var(--green)">externa</span></p>
+  <canvas class="escena" id="esc-interconexion" width="3200" height="1800" aria-label="Dentro de la computadora, el bus del sistema une procesador, memoria y sistema de E/S; afuera, los buses de E/S unen el sistema de E/S con la impresora, el teclado y el disco"></canvas>
+  <span class="st el" data-b="1"></span><span class="st el" data-b="2"></span>
+</section>
+
+<!-- ════════════════════════ CONTROLADORES DE DISPOSITIVOS ════════════════════════ -->
+
+<section class="slide center" data-label="Controladores de dispositivos">
+  <h1 class="t-hero el m-write" data-b="0" style="font-size:118px; white-space:nowrap">Controladores de dispositivos</h1>
+</section>
+
+<!-- «Un controlador de dispositivos tiene a cargo varias funciones (…) leer o escribir (…) energía, registrar sucesos, valores iniciales.»
+     0 acepta solicitudes abstractas y se encarga de satisfacerlas · 1 energía · 2 registro de sucesos · 3 valores iniciales -->
+<section class="slide libre" data-label="Funciones del controlador">
+  <p class="titulo el m-fade" data-b="0">Funciones del <span class="c-orange">controlador de dispositivo</span></p>
+  <canvas class="escena" id="esc-drv-funciones" width="3200" height="1800" aria-label="Una solicitud leer baja del software independiente del dispositivo al controlador y al dispositivo, y los datos suben. A la derecha aparecen sus otras funciones: energía, registro de sucesos y valores iniciales"></canvas>
+  <span class="st el" data-b="1"></span><span class="st el" data-b="2"></span><span class="st el" data-b="3"></span>
+</section>
+
+<!-- «Para controlar un dispositivo es necesario enviarle una serie de comandos; el controlador determina la sucesión de comandos, según la tarea.»
+     0 para leer: una sucesión · 1 para escribir: otra (en naranja lo que cambia) -->
+<section class="slide libre" data-label="La sucesión de comandos">
+  <p class="titulo el m-fade" data-b="0">Decide la <span class="c-orange">sucesión de comandos</span> según la tarea</p>
+  <canvas class="escena" id="esc-drv-comandos" width="3200" height="1800" aria-label="Para la tarea leer bloque 7 el controlador arma cinco comandos y los envía uno por uno al disco; para escribir bloque 2 arma otra sucesión, con los comandos que cambian en naranja"></canvas>
+  <span class="st el" data-b="1"></span>
+</section>
+
+<!-- ════════════════════════ EJEMPLO FINAL ════════════════════════
+     una persona escribe; cada tecla recorre la cadena de entrada y en la pantalla queda «Gracias» -->
+<section class="slide libre" data-label="Ejemplo: Gracias">
+  <canvas class="escena" id="esc-gracias" width="3200" height="1800" aria-label="Una persona escribe en el teclado de un computador. Cada tecla sale como un código, pasa por la interrupción IRQ 1, el controlador de interrupciones, la CPU, el controlador del teclado que la convierte en letra, el SO y el programa, y llega a la pantalla. Al final la pantalla dice Gracias"></canvas>
+  <span class="st el" data-b="0"></span>
+</section>
+
+</div>
+</div>
+
+<button class="lado" id="lado-izq" aria-label="Anterior">←</button>
+<button class="lado" id="lado-der" aria-label="Siguiente">→</button>
+
+<div id="bar">
+  <button class="btn" id="prev" title="Anterior (←)">←</button>
+  <button class="btn" id="next" title="Siguiente (→ o espacio)">→</button>
+  <div id="track">
+    <div id="ticks"></div>
+    <div id="fill"></div>
+    <input type="range" id="slider" min="0" max="1" step="1" value="0" aria-label="Línea de tiempo de la presentación">
+  </div>
+  <div id="meta">
+    <span id="label"></span>
+    <span id="count">1 / 1</span>
+  </div>
+  <button class="btn" id="full" title="Pantalla completa (F)">⛶</button>
+</div>
+
+<script>
+{{JS:motor}}
+</script>
+<script>
+{{JS:esc}}
+</script>
+<script>
+{{JS:escenas}}
+</script>
+
+<style>
+{{FUENTES}}
+</style>
+</body>
+</html>
